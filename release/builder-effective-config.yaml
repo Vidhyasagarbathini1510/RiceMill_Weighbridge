@@ -1,0 +1,42 @@
+directories:
+  output: release
+  buildResources: assets
+appId: com.norissolutions.ricemill
+productName: Rice Mill Weighbridge
+npmRebuild: false
+publish:
+  - provider: generic
+    url: https://crusher.norissolutions.com/Rice%20mill%20autoupdatefile/
+copyright: Copyright © Noris Solutions
+files:
+  - filter:
+      - dist/**/*
+      - electron/**/*
+      - package.json
+      - node_modules/**/*
+extraResources:
+  - from: assets/
+    to: assets/
+    filter:
+      - '**/*'
+  - from: ffmpeg.exe
+    to: ffmpeg/ffmpeg.exe
+asar: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: assets/icon.ico
+nsis:
+  oneClick: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Rice Mill Weighbridge
+  deleteAppDataOnUninstall: false
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  installerHeaderIcon: assets/icon.ico
+electronVersion: 31.7.7
